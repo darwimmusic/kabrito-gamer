@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background: #050507;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* The 3D canvas (fixed, z-index 0) must show through every content layer */
+  main, section { background: transparent !important; }
+  ::selection { background: #ff00aa; color: #fff; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #050507; }
+  ::-webkit-scrollbar-thumb { background: #1a1a24; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a2a38; }
+}
+
+@keyframes pulse-rgb {
+  0%   { color: #ff0044; }
+  33%  { color: #00ff88; }
+  66%  { color: #0088ff; }
+  100% { color: #ff0044; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
